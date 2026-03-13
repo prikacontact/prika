@@ -18,10 +18,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Site client → accessible sur /
-app.use('/', express.static(path.join(__dirname, '../frontend')));
+app.use('/', express.static(path.join(__dirname, 'public')));
 
 // Admin → accessible sur /admin
-app.use('/admin', express.static(path.join(__dirname, '../admin')));
+app.use('/admin', express.static(path.join(__dirname, 'public/admin')));
 
 // Routes API
 app.use('/api', publicRoutes);
@@ -30,9 +30,9 @@ app.use('/api/admin', adminRoutes);
 // Fallback SPA
 app.get('*', (req, res) => {
   if (req.path.startsWith('/admin')) {
-    res.sendFile(path.join(__dirname, '../admin/index.html'));
+    res.sendFile(path.join(__dirname, 'public/admin/index.html'));
   } else {
-    res.sendFile(path.join(__dirname, '../frontend/index.html'));
+    res.sendFile(path.join(__dirname, 'public/index.html'));
   }
 });
 
